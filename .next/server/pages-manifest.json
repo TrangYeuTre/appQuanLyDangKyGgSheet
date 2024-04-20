@@ -1,9 +1,1 @@
-{
-  "/_app": "pages/_app.js",
-  "/_error": "pages/_error.js",
-  "/_document": "pages/_document.js",
-  "/api/sync-users-from-ggsheet-to-json": "pages/api/sync-users-from-ggsheet-to-json.js",
-  "/": "pages/index.js",
-  "/api/updated-users-from-ui-to-json": "pages/api/updated-users-from-ui-to-json.js",
-  "/api/get-data-googlesheet": "pages/api/get-data-googlesheet.js"
-}
+{"/api/get-data-googlesheet":"pages/api/get-data-googlesheet.js","/api/sync-users-from-ggsheet-to-json":"pages/api/sync-users-from-ggsheet-to-json.js","/api/updated-users-from-ui-to-json":"pages/api/updated-users-from-ui-to-json.js","/":"pages/index.html","/_document":"pages/_document.js","/_app":"pages/_app.js","/_error":"pages/_error.js","/404":"pages/404.html"}
