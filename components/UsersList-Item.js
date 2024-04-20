@@ -1,0 +1,155 @@
+import { FaFacebookMessenger } from "react-icons/fa";
+import { SiZigbee, SiCashapp } from "react-icons/si";
+import { useState } from "react";
+import React from "react";
+import User from "@/classes/User";
+import { useSelector } from "react-redux";
+
+export default function UsersListItem({ user, triggerStatusOneUser }) {
+  const [showDetail, setShowDetail] = useState(false);
+
+  const sheetData = useSelector((state) => state.users.sheetData);
+
+  if (!user) return null;
+
+  const triggerStatusOneUserHandler = (userId, type) => {
+    triggerStatusOneUser(userId, type);
+    // if (type === "invitation") {
+    //   //Copy nội dung tin nhắn vào clipboard
+    //   copyContentToClipboard(createInvitationMessage(user, sheetData));
+    // }
+  };
+
+  const sendMessageHandler = () => {
+    copyContentToClipboard(createInvitationMessage(user, sheetData));
+    if (user.facebook) {
+      window.open(user.facebook, "_blank");
+    }
+  };
+
+  return (
+    <div className="flex-vertical !gap-2 p-3 rounded-xl bg-gray-700">
+      {/* Show */}
+      <div className="flex-horizental items-center">
+        <p>No: {user.ordinalNumber || "Lỗi"}</p>
+        <p className="text-2xl">{user.name || "Lỗi"}</p>
+        <div className="flex-horizental mx-6">
+          <label className={user.receivedInvitation && "high-light-label"}>
+            <FaFacebookMessenger size={30} />
+          </label>
+          <label className={user.joinedZaloGroup && "high-light-label"}>
+            <SiZigbee size={30} />
+          </label>
+          <label className={user.isPaid && "high-light-label"}>
+            <SiCashapp size={30} />
+          </label>
+        </div>
+        <div className="flex flex-row flex-wrap gap-4">
+          <button
+            type="button"
+            className="btn btn-main"
+            onClick={triggerStatusOneUserHandler.bind(this, user.id, "paid")}
+          >
+            Đóng tiền
+          </button>
+          <button
+            type="button"
+            className="btn btn-main"
+            onClick={triggerStatusOneUserHandler.bind(this, user.id, "zalo")}
+          >
+            Đã zalo
+          </button>
+          <button
+            type="button"
+            className="btn btn-main"
+            onClick={triggerStatusOneUserHandler.bind(
+              this,
+              user.id,
+              "invitation"
+            )}
+          >
+            Đã thông
+          </button>
+          <button
+            type="button"
+            className="btn btn-main"
+            onClick={sendMessageHandler.bind()}
+          >
+            Gởi Message
+          </button>
+        </div>
+      </div>
+      <hr className="!border-2 !border-gray-600" />
+      {/* Hide */}
+      <div>
+        <p
+          className="text-center text-sm italic cursor-pointer
+           hover:text-blue-300"
+          onClick={() => {
+            setShowDetail((preState) => !preState);
+          }}
+        >
+          {!showDetail ? "Xem thông tin chi tiết" : "Ẩn"}
+        </p>
+        {showDetail && (
+          <ul className="flex-vertical">
+            <li>
+              Công việc: <span className="text-green-400 ml-4">{user.job}</span>
+            </li>
+            <li>
+              Địa chỉ:{" "}
+              <span className="text-green-400 ml-4">{user.address}</span>
+            </li>
+            <li>
+              Câu hỏi:{" "}
+              <span className="text-green-400 ml-4">{user.question}</span>
+            </li>
+            <li>
+              Năm sinh trẻ:{" "}
+              <span className="text-green-400 ml-4">{user.childBirthday}</span>
+            </li>
+            <li>
+              Trẻ học lớp:{" "}
+              <span className="text-green-400 ml-4">{user.childClass}</span>
+            </li>
+            <li>
+              Trẻ học đầu sách:{" "}
+              <span className="text-green-400 ml-4">{user.textBookType}</span>
+            </li>
+            <li>
+              Trẻ có khó khăn:{" "}
+              <span className="text-green-400 ml-4">{user.childIssues}</span>
+            </li>
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const copyContentToClipboard = (content) => {
+  navigator.clipboard
+    .writeText(content)
+    .then(() => {
+      console.log("Đã sao chép vào clipboard: " + content);
+    })
+    .catch((err) => {
+      console.error("Không thể sao chép vào clipboard: ", err);
+    });
+};
+
+const createInvitationMessage = (user, sheetData) => {
+  const userInstance = new User(
+    user.ordinalNumber,
+    user.registerTime,
+    user.name,
+    user.job,
+    user.address,
+    user.childBirthday,
+    user.childClass,
+    user.textBookType,
+    user.childIssues,
+    user.question
+  );
+  return userInstance.createInvitationMessage(sheetData.zaloGroup);
+};

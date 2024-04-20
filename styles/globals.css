@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html {
+  @apply box-border;
+}
+body {
+  @apply bg-gray-800 text-lg text-gray-200;
+}
+hr {
+  @apply border-2 border-dashed border-gray-300 my-4;
+}
+.content-wrapper {
+  @apply max-w-6xl border-r-2 border-l-2 border-yellow-100
+  mx-auto p-8 h-full min-h-screen;
+}
+.btn {
+  @apply px-4 py-2 font-semibold border-2 rounded-xl
+  transition-all cursor-pointer;
+}
+.btn-small {
+  @apply px-2 py-1 border-2 rounded-lg text-sm
+  transition-all cursor-pointer;
+}
+.btn-main {
+  @apply border-yellow-300 text-yellow-300 bg-inherit
+  hover:bg-yellow-300 hover:text-gray-900;
+}
+.btn-main-active {
+  @apply bg-yellow-300 text-gray-900;
+}
+.btn-sub {
+  @apply border-blue-300 text-blue-300 bg-inherit
+  hover:bg-blue-300 hover:text-gray-900;
+}
+.btn-submit {
+  @apply border-pink-500 text-pink-500 bg-inherit
+  hover:bg-pink-500 hover:text-gray-900;
+}
+.btn-refresh {
+  @apply border-green-500 text-green-500 bg-inherit
+  hover:bg-green-500 hover:text-gray-900;
+}
+
+.flex-vertical {
+  @apply flex flex-col flex-1 gap-4 flex-wrap;
+}
+.flex-horizental {
+  @apply flex flex-row flex-1 gap-4 flex-wrap;
+}
+
+.high-light-label {
+  @apply text-pink-500;
+}
