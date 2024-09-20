@@ -6,6 +6,8 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { UserActions } from "@/store/userSlice";
 import ProjectInputData from "@/projectInput/input.json";
+import { useState, useRef } from "react";
+import List from "@/classes/List";
 
 export default function BarUpdateUsers() {
   const dispatch = useDispatch();
@@ -13,8 +15,12 @@ export default function BarUpdateUsers() {
   const users = useSelector((state) => state.users.users);
   const sheetData = useSelector((state) => state.users.sheetData);
 
-  // const sheetIds = process.env.GOOGLE_SHEET_ID;
-  // const range = process.env.SHEET_RANGE;
+  const [showSub, setShowSub] = useState(false);
+  const [calcPaidUsers, setCalcPaidUsers] = useState({
+    amountUsers: 0,
+    total: 0,
+  });
+  const priceRef = useRef();
 
   const sheetIds = ProjectInputData.GOOGLE_SHEET_ID;
   const range = ProjectInputData.SHEET_RANGE;
@@ -26,6 +32,7 @@ export default function BarUpdateUsers() {
       sheetId: sheetData.id,
       range,
     });
+    if (!users) return;
     //2. Xử lý lưu users vào users.json, cập nhật thành viên mới đăng kí (nếu có)
     const { users: updatedUsers, timeStamp } = await syncUsersFromGgToJson(
       users,
@@ -47,6 +54,23 @@ export default function BarUpdateUsers() {
     dispatch(UserActions.clearUsers());
     //2. Rồi mới update sheetId để tiến hành load
     dispatch(UserActions.loadSheetId(sheetData));
+  };
+
+  const caclMoneyHandler = () => {
+    const amountPaidUsers = new List(users).countAmountPaidUsers();
+    setCalcPaidUsers((preState) => {
+      return { ...preState, amountUsers: amountPaidUsers };
+    });
+    const price = +priceRef.current.value || 0;
+    const total = price * amountPaidUsers;
+    setCalcPaidUsers((preState) => {
+      return { ...preState, amountUsers: amountPaidUsers, total: total };
+    });
+  };
+
+  const copyPaidUsersToClipboard = () => {
+    const paidUsersList = new List(users).getPaidUsers();
+    copyContentToClipboard(paidUsersList);
   };
 
   return (
@@ -88,19 +112,109 @@ export default function BarUpdateUsers() {
                 Cập nhật thay đổi
               </button>
             </div>
-            <div className="flex-horizental items-center mt-6">
-              <p>Cập nhật người đăng kí</p>
-              <p className="text-xs italic text-pink-100">
-                RecentUpdate: {timeStamp}
-              </p>
-              <p className="text-sm italic text-red-400">
-                Chú ý: sau khi thao tác với users bên dưới, muốn lưu lại phải
-                bấm nút Cập Nhật Thay Đổi !!!
-              </p>
-            </div>
+            <p
+              className="text-center hover:opacity-90 cursor-pointer text-yellow-500 mt-4"
+              onClick={() => {
+                setShowSub((state) => !state);
+              }}
+            >
+              {showSub ? "Ẩn" : "Hiện phụ"}
+            </p>
+            <hr />
+
+            {showSub && (
+              <>
+                <div className="flex-horizental items-center mt-6">
+                  <p>Cập nhật người đăng kí</p>
+                  <p className="text-xs italic text-pink-100">
+                    RecentUpdate: {timeStamp}
+                  </p>
+                  <p className="text-sm italic text-red-400">
+                    Chú ý: sau khi thao tác với users bên dưới, muốn lưu lại
+                    phải bấm nút Cập Nhật Thay Đổi !!!
+                  </p>
+                </div>
+                <div className="flex-horizental items-center mt-6">
+                  <p>
+                    Đã đóng tiền:{" "}
+                    <span className="text-red-500 font-bold">
+                      {calcPaidUsers.amountUsers}
+                    </span>
+                  </p>
+                  <input
+                    ref={priceRef}
+                    type="number"
+                    min={10000}
+                    placeholder="Đơn giá..."
+                    defaultValue={10000}
+                    className="text-black"
+                    step={10000}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sub"
+                    onClick={caclMoneyHandler}
+                  >
+                    Tính
+                  </button>
+                  <p>
+                    Thành tiền:{" "}
+                    <span className="text-red-500 font-bold">
+                      {splitViewMoney(calcPaidUsers.total)}
+                    </span>
+                  </p>
+                </div>
+                <div className="flex-horizental items-center mt-6">
+                  <p>Copy danh sách paid users vào clipboard:</p>
+                  <button
+                    type="button"
+                    className="btn btn-submit"
+                    onClick={copyPaidUsersToClipboard}
+                  >
+                    Ghi
+                  </button>
+                </div>
+              </>
+            )}
           </>
         )}
       </div>
     </div>
   );
 }
+
+const splitViewMoney = (money) => {
+  if (!money || !Number.isInteger(parseInt(money))) {
+    return "Tiền không hợp lệ";
+  }
+  let moneyStr = money.toString();
+  if (moneyStr.length < 4) {
+    return `${moneyStr} đ`;
+  }
+  //1.000.000.000
+  if (moneyStr.length > 3 && moneyStr.length < 7) {
+    moneyStr = `${moneyStr.substring(0, moneyStr.length - 3)}.${moneyStr.substr(
+      moneyStr.length - 3,
+      3
+    )}`;
+    return `${moneyStr} đ`;
+  }
+  if (moneyStr.length > 6 && moneyStr.length < 10) {
+    moneyStr = `${moneyStr.substring(0, moneyStr.length - 6)}.${moneyStr.substr(
+      moneyStr.length - 6,
+      3
+    )}.${moneyStr.substr(moneyStr.length - 3, 3)}`;
+    return `${moneyStr} đ`;
+  }
+  return "Tiền quá 1 tỷ";
+};
+const copyContentToClipboard = (content) => {
+  navigator.clipboard
+    .writeText(content)
+    .then(() => {
+      console.log("Đã sao chép vào clipboard: " + content);
+    })
+    .catch((err) => {
+      console.error("Không thể sao chép vào clipboard: ", err);
+    });
+};

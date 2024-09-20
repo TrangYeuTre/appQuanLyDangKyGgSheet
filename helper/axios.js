@@ -63,6 +63,7 @@ export const syncUsersFromGgToJson = async (sheetUsers, sheetName) => {
 };
 
 export const submitEditedUsers = async (users, sheetName) => {
+  if (!users || !sheetName) return;
   try {
     const response = await axios.post("/api/updated-users-from-ui-to-json", {
       updatedUsers: users,

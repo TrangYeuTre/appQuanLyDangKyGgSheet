@@ -49,10 +49,19 @@ export default class User {
     const item5 =
       "\n Anh/chị vui lòng tham gia nhóm zalo để tiện thông báo chung: ";
     const item6 = zaloGroup;
-    const item7 = `\n Anh/chị vui lòng ghi rõ mã số khi tham gia nhóm zalo
-       và khi tham gia phòng zoom của buổi chia sẻ.Trân trọng!`;
+    const item7 = `\n Anh/chị vui lòng ghi rõ mã số khi tham gia nhóm zalo và khi tham gia phòng zoom của buổi chia sẻ.Trân trọng!`;
     const result =
-      item1 + item2 + "." + item3 + "." + item4 + item5 + item6 + item7;
+      item1 +
+      item2 +
+      "." +
+      item3 +
+      "." +
+      item4 +
+      "\n" +
+      item5 +
+      item6 +
+      "\n" +
+      item7;
     return result;
   }
 

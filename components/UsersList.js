@@ -37,7 +37,7 @@ export default function UsersList({ users }) {
   };
 
   const getKeySearchAndFilterUsers = (key) => {
-    const searchedMyUsers = myUsersList.searchByName(key);
+    const searchedMyUsers = myUsersList.search(key);
     setFilteredUsersRender(searchedMyUsers.filteredUsers);
   };
 

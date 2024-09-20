@@ -52,15 +52,50 @@ export default class List {
     return this;
   }
 
-  searchByName(input) {
+  search(input) {
     if (!this.users || this.users.length === 0 || !input) {
       this.filteredUsers = [];
       return this;
     }
-    const searched = this.users.filter((user) =>
+    let result = [];
+    result = this.users.filter((user) =>
       user.name.toLowerCase().includes(input.toLowerCase())
     );
-    this.filteredUsers = searched;
+    if (result.length === 0) {
+      result = this.users.filter((user) =>
+        user.phone.toLowerCase().includes(input.toLowerCase())
+      );
+    }
+    this.filteredUsers = result;
     return this;
+  }
+
+  countAmountPaidUsers() {
+    let amount = 0;
+    if (!this.users || this.users.length === 0) return 0;
+    this.users.forEach((user) => {
+      if (user.isPaid) amount++;
+    });
+    return amount;
+  }
+
+  getPaidUsers() {
+    let result = [];
+    if (!this.users || this.users.length === 0) return [];
+    result = this.users.filter((user) => user.isPaid);
+    const formatPaidUsers = this.#formatPaidUsersforChecking(result);
+    return formatPaidUsers;
+  }
+
+  #formatPaidUsersforChecking(paidUsers) {
+    let result = [];
+    result = paidUsers.map((paidUser) => {
+      const jobCode = paidUser.job.toLowerCase().includes("phụ huynh")
+        ? "PH"
+        : "GV";
+      return paidUser.ordinalNumber + "." + jobCode + "." + paidUser.name;
+    });
+    const resultParagraphs = result.join("\n");
+    return resultParagraphs;
   }
 }

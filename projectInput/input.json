@@ -1,14 +1,14 @@
 {
   "GOOGLE_SHEET_ID": [
     {
-      "name": "B1: Hd can thiệp viết ngay dòng, đúng cỡ chữ",
-      "id": "1rdPzWYSii8NhVcjnjmprYVgIxcl4iXxeiAOc6W9Fb9c",
-      "zaloGroup": "https://zalo.me/g/iwyjyr040"
+      "name": "B1: Đăng kí hỏi đáp toán",
+      "id": "1DqyWpCuckBLeEf7Bo33-qdeUWseXkNTf53xOdUqwEog",
+      "zaloGroup": "https://zalo.me/g/rhztlv913"
     },
     {
-      "name": "B2: Dạy so sánh số",
-      "id": "1lyi6ymJmZQW1GBBIrZoJ4l1MHUu-9OxmGjcVZFy0gLw",
-      "zaloGroup": "https://zalo.me/g/jcudun492"
+      "name": "B2: Đăng kí hỏi đáp đọc viết",
+      "id": "1f3cgq2ivqpBqb8Rj3YjMTX3LgT6XCCefZqkgrvy9KK0",
+      "zaloGroup": "https://zalo.me/g/untzlk764"
     }
   ],
   "SHEET_RANGE": "Câu trả lời biểu mẫu 1!A1:M500"

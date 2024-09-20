@@ -31,7 +31,9 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
     <div className="flex-vertical !gap-2 p-3 rounded-xl bg-gray-700">
       {/* Show */}
       <div className="flex-horizental items-center">
-        <p>No: {user.ordinalNumber || "Lỗi"}</p>
+        <p id={`user-ordinal-number-${user.ordinalNumber}`}>
+          No: {user.ordinalNumber || "Lỗi"}
+        </p>
         <p className="text-2xl">{user.name || "Lỗi"}</p>
         <div className="flex-horizental mx-6">
           <label className={user.receivedInvitation && "high-light-label"}>
@@ -93,6 +95,13 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
         </p>
         {showDetail && (
           <ul className="flex-vertical">
+            <li>
+              Facebook:{" "}
+              <span className="text-green-400 ml-4">{user.facebook}</span>
+            </li>
+            <li>
+              Phone: <span className="text-green-400 ml-4">{user.phone}</span>
+            </li>
             <li>
               Công việc: <span className="text-green-400 ml-4">{user.job}</span>
             </li>

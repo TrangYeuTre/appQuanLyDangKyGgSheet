@@ -1,6 +1,7 @@
 import BarUpdateUsers from "./BarUpdateUsers";
 import BarUpdateUsersGhost from "./BarUpdateUsersGhost";
 import UsersList from "./UsersList";
+import ScrollToTop from "./ScrollToTop";
 import { useSelector } from "react-redux";
 
 export default function ManageUsers() {
@@ -17,6 +18,7 @@ export default function ManageUsers() {
           <UsersList users={users} />
         </>
       )}
+      <ScrollToTop />
     </section>
   );
 }
