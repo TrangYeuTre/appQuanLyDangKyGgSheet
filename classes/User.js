@@ -30,6 +30,7 @@ export default class User {
     this.textBookType = textBookType;
     this.childIssues = childIssues;
     this.question = question;
+    this.zaloUserName = "";
 
     this.confirm = confirm;
   }
@@ -38,6 +39,13 @@ export default class User {
   isPaid = false;
   receivedInvitation = false;
   joinedZaloGroup = false;
+
+  createRemindMessage() {
+    const myMessage = `Buổi học của cô Trang đã bắt đầu, anh / chị cân nhắc tham gia nhé.
+    Anh / chị vui lòng vào nhóm zalo đã được cung cấp để nhận ID và Password của phòng zoom.
+    Xin cảm ơn.`;
+    return myMessage
+  }
 
   createInvitationMessage(zaloGroup) {
     const item1 = "Chào quý PH/GV, mã số tham gia của anh/chị là: ";
@@ -84,5 +92,9 @@ export default class User {
   }
   removeJoinedZalo() {
     this.joinedZaloGroup = true;
+  }
+  updateZaloUsername(name) {
+    if (!name) return;
+    this.zaloUserName = name;
   }
 }

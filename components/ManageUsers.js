@@ -1,6 +1,7 @@
 import BarUpdateUsers from "./BarUpdateUsers";
 import BarUpdateUsersGhost from "./BarUpdateUsersGhost";
 import UsersList from "./UsersList";
+import AnimationComponent from "./TestAnimationJson";
 import ScrollToTop from "./ScrollToTop";
 import { useSelector } from "react-redux";
 

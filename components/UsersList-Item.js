@@ -12,16 +12,34 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
 
   if (!user) return null;
 
+  const userInstance = new User(
+    user.ordinalNumber,
+    user.registerTime,
+    user.name,
+    user.job,
+    user.address,
+    user.childBirthday,
+    user.childClass,
+    user.textBookType,
+    user.childIssues,
+    user.question
+  );
+
   const triggerStatusOneUserHandler = (userId, type) => {
     triggerStatusOneUser(userId, type);
-    // if (type === "invitation") {
-    //   //Copy nội dung tin nhắn vào clipboard
-    //   copyContentToClipboard(createInvitationMessage(user, sheetData));
-    // }
   };
 
   const sendMessageHandler = () => {
-    copyContentToClipboard(createInvitationMessage(user, sheetData));
+    copyContentToClipboard(
+      userInstance.createInvitationMessage(sheetData.zaloGroup)
+    );
+    if (user.facebook) {
+      window.open(user.facebook, "_blank");
+    }
+  };
+
+  const sendRemindMessageHandler = () => {
+    copyContentToClipboard(userInstance.createRemindMessage());
     if (user.facebook) {
       window.open(user.facebook, "_blank");
     }
@@ -78,6 +96,13 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
             onClick={sendMessageHandler.bind()}
           >
             Gởi Message
+          </button>
+          <button
+            type="button"
+            className="btn btn-main"
+            onClick={sendRemindMessageHandler}
+          >
+            Nhắc học
           </button>
         </div>
       </div>
@@ -147,18 +172,18 @@ const copyContentToClipboard = (content) => {
     });
 };
 
-const createInvitationMessage = (user, sheetData) => {
-  const userInstance = new User(
-    user.ordinalNumber,
-    user.registerTime,
-    user.name,
-    user.job,
-    user.address,
-    user.childBirthday,
-    user.childClass,
-    user.textBookType,
-    user.childIssues,
-    user.question
-  );
-  return userInstance.createInvitationMessage(sheetData.zaloGroup);
-};
+// const createInvitationMessage = (user, sheetData) => {
+//   const userInstance = new User(
+//     user.ordinalNumber,
+//     user.registerTime,
+//     user.name,
+//     user.job,
+//     user.address,
+//     user.childBirthday,
+//     user.childClass,
+//     user.textBookType,
+//     user.childIssues,
+//     user.question
+//   );
+//   return userInstance.createInvitationMessage(sheetData.zaloGroup);
+// };
