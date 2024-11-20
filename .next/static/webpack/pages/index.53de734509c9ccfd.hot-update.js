@@ -7,12 +7,16 @@
  * or disable the default devtool with "devtool: false".
  * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
  */
-self["webpackHotUpdate_N_E"]("webpack",{},
-/******/ function(__webpack_require__) { // webpackRuntimeModules
-/******/ /* webpack/runtime/getFullHash */
-/******/ !function() {
-/******/ 	__webpack_require__.h = function() { return "949ccdcb667a56bb"; }
-/******/ }();
-/******/ 
-/******/ }
-);
+self["webpackHotUpdate_N_E"]("pages/index",{
+
+/***/ "./projectInput/input.json":
+/*!*********************************!*\
+  !*** ./projectInput/input.json ***!
+  \*********************************/
+/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
+
+module.exports = /*#__PURE__*/JSON.parse('{"GOOGLE_SHEET_ID":[{"name":"Đọc nhanh, viết đúng.","id":"1thWXs2v3mmPedO7CnONEbulyUJ7lhhrbhRtNZBhWC1M","zaloGroup":"https://zalo.me/g/iqdugs704"}],"SHEET_RANGE":"Câu trả lời biểu mẫu 1!A1:M500"}');
+
+/***/ })
+
+});

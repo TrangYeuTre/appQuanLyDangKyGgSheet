@@ -3,7 +3,7 @@
     - FE next, BE dùng api next luôn
     - Database thì lưu nội bộ file json trong folder data
 
-# Chú ý quan trọng
+# Chú ý quan trọng 😍😍😍
 
     Trước khi chạy một dự án mới: lên gg tạo một cái form khảo sát -> click vào bảng excel tương ứng của form đó cung cấp, trên url đang load trang excel -> **lấy id của sheet excel này (chuỗi sau /d/id-ne)**
 

@@ -87,6 +87,12 @@ export default class List {
     return formatPaidUsers;
   }
 
+  async copyPaidUserEmailsToClipboard() {
+    const paidUsers = this.users.filter((user) => user.isPaid);
+    const paidUserEmails = paidUsers.map((user) => user.email);
+    await navigator.clipboard.writeText(paidUserEmails.join(","))
+  }
+
   #formatPaidUsersforChecking(paidUsers) {
     let result = [];
     result = paidUsers.map((paidUser) => {

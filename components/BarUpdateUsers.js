@@ -72,6 +72,10 @@ export default function BarUpdateUsers() {
     const paidUsersList = new List(users).getPaidUsers();
     copyContentToClipboard(paidUsersList);
   };
+  const copyPaidUserEmailsToClipboard = async () => {
+    const paidUsersList = new List(users)
+    await paidUsersList.copyPaidUserEmailsToClipboard()
+  }
 
   return (
     <div className="fixed top-0 left-0 z-40 w-full bg-gray-900">
@@ -171,7 +175,15 @@ export default function BarUpdateUsers() {
                     className="btn btn-submit"
                     onClick={copyPaidUsersToClipboard}
                   >
-                    Ghi
+                    Ghi users
+                  </button>
+                  <p>Copy danh sách paid user email vào clipboard:</p>
+                  <button
+                    type="button"
+                    className="btn btn-submit"
+                    onClick={copyPaidUserEmailsToClipboard}
+                  >
+                    Ghi paid user emails
                   </button>
                 </div>
               </>
