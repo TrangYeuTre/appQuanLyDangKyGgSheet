@@ -83,25 +83,51 @@ export default class List {
     let result = [];
     if (!this.users || this.users.length === 0) return [];
     result = this.users.filter((user) => user.isPaid);
-    const formatPaidUsers = this.#formatPaidUsersforChecking(result);
-    return formatPaidUsers;
+    const paidUserDatasForChecking = this.#getPaidUserDatasForChecking(result);
+    return paidUserDatasForChecking
   }
 
   async copyPaidUserEmailsToClipboard() {
     const paidUsers = this.users.filter((user) => user.isPaid);
     const paidUserEmails = paidUsers.map((user) => user.email);
-    await navigator.clipboard.writeText(paidUserEmails.join(","))
+    await navigator.clipboard.writeText(paidUserEmails.join(","));
   }
 
-  #formatPaidUsersforChecking(paidUsers) {
-    let result = [];
-    result = paidUsers.map((paidUser) => {
+  #getPaidUserDatasForChecking(paidUsers) {
+    let handle = [];
+    handle = paidUsers.map((paidUser) => {
       const jobCode = paidUser.job.toLowerCase().includes("phụ huynh")
         ? "PH"
         : "GV";
-      return paidUser.ordinalNumber + "." + jobCode + "." + paidUser.name;
+      const codeNnames =
+        paidUser.ordinalNumber + "." + jobCode + "." + paidUser.name;
+      const phone = this.#getUserPhone(paidUser);
+      return { codeNnames, phone };
     });
-    const resultParagraphs = result.join("\n");
-    return resultParagraphs;
+    return handle
+  }
+  // Tìm số điện thoại, method này fix lỗi khi file excel bị xáo thứ tự dẫn đến key và value không
+  // match nhau
+  #getUserPhone(user) {
+    const trimPhone = user.phone.trim()
+    const isCurrentPhoneCorrect = this.#checkValidPhone(trimPhone);
+    if (isCurrentPhoneCorrect) return trimPhone;
+
+    let result = "";
+    for (const key in user) {
+      const checkValue = user[key].toString().trim();
+      if (this.#checkValidPhone(checkValue)) {
+        result = checkValue;
+        break;
+      }
+    }
+    return result;
+  }
+  #checkValidPhone(phone) {
+    const currentPhone = phone.toString().trim();
+    return (
+      (currentPhone.length === 10 || currentPhone.length === 11) &&
+      !isNaN(currentPhone.slice(-3))
+    );
   }
 }

@@ -12,6 +12,9 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
 
   if (!user) return null;
 
+  console.log("------> thông tin user của tôi ở đây:")
+  console.log(user)
+
   const userInstance = new User(
     user.ordinalNumber,
     user.registerTime,
@@ -25,6 +28,7 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
     user.question
   );
 
+
   const triggerStatusOneUserHandler = (userId, type) => {
     triggerStatusOneUser(userId, type);
   };
@@ -33,8 +37,9 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
     copyContentToClipboard(
       userInstance.createInvitationMessage(sheetData.zaloGroup)
     );
-    if (user.facebook) {
-      window.open(user.facebook, "_blank");
+    const userFacebook = userInstance.getUserFacebook()
+    if (userFacebook) {
+      window.open(userFacebook, "_blank");
     }
   };
 

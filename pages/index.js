@@ -1,5 +1,4 @@
-import ManageUsers from "@/components/ManageUsers";
-
+import PickFeature from "@/components/General/PickFeature";
 export default function mainRoute() {
-  return <ManageUsers />;
+  return <PickFeature />;
 }

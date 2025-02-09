@@ -1,6 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import "./ui.css";
+
 html {
   @apply box-border scroll-smooth;
 }
@@ -12,7 +15,11 @@ hr {
 }
 .content-wrapper {
   @apply max-w-6xl border-r-2 border-l-2 border-yellow-100
-  mx-auto p-8 h-full min-h-screen;
+  mx-auto p-8 h-full min-h-screen my-8;
+}
+.manage-wrapper {
+  @apply py-10 mx-auto w-2/3
+  flex flex-col flex-1 gap-4;
 }
 .btn {
   @apply px-4 py-2 font-semibold border-2 rounded-xl

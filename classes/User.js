@@ -44,7 +44,7 @@ export default class User {
     const myMessage = `Buổi học của cô Trang đã bắt đầu, anh / chị cân nhắc tham gia nhé.
     Anh / chị vui lòng vào nhóm zalo đã được cung cấp để nhận ID và Password của phòng zoom.
     Xin cảm ơn.`;
-    return myMessage
+    return myMessage;
   }
 
   createInvitationMessage(zaloGroup) {
@@ -96,5 +96,25 @@ export default class User {
   updateZaloUsername(name) {
     if (!name) return;
     this.zaloUserName = name;
+  }
+  // Thằng này đảm bảo khi một trường bị thiếu, thứ tự keys và values có thể bị
+  // xáo trộn không chính xác, nên dùng thằng này cho đúng
+  getUserFacebook() {
+    const correctFacebookLink =
+      this.facebook.toLowerCase().includes("fb.com") ||
+      this.facebook.toLowerCase().includes("facebook.com");
+    if (correctFacebookLink) return this.facebook;
+    let result = "";
+    for (const key in this) {
+      const checkValue = this[key].toString();
+      if (
+        checkValue.toLowerCase().includes("fb.com") ||
+        checkValue.toLowerCase().includes("facebook.com")
+      ) {
+        result = this[key];
+        break;
+      }
+    }
+    return result;
   }
 }

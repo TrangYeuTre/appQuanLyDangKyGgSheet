@@ -11,7 +11,7 @@ export default function UsersList({ users }) {
   const [usersRender, setUsersRender] = useState([]);
   const [filterdUsersRender, setFilteredUsersRender] = useState([]);
   const myUsersList = new List(users);
-
+  console.log(users);
   useEffect(() => {
     setUsersRender(myUsersList.users);
     setFilteredUsersRender(myUsersList.filteredUsers);
@@ -40,6 +40,7 @@ export default function UsersList({ users }) {
     const searchedMyUsers = myUsersList.search(key);
     setFilteredUsersRender(searchedMyUsers.filteredUsers);
   };
+
 
   if (!users || users.length === 0) return <p>Danh sách người đăng kí trống</p>;
 

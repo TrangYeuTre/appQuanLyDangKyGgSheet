@@ -20,6 +20,8 @@ export default function BarUpdateUsers() {
     amountUsers: 0,
     total: 0,
   });
+  const [showPaidUsersTable, setShowPaidUsersTable] = useState(false);
+  const [printPaidUserDatas, setPrintPaidUserDatas] = useState([]);
   const priceRef = useRef();
 
   const sheetIds = ProjectInputData.GOOGLE_SHEET_ID;
@@ -68,14 +70,37 @@ export default function BarUpdateUsers() {
     });
   };
 
-  const copyPaidUsersToClipboard = () => {
-    const paidUsersList = new List(users).getPaidUsers();
-    copyContentToClipboard(paidUsersList);
+  const copyPaidUsersToClipboard = async () => {
+    const paidUserDatas = new List(users).getPaidUsers();
+    paidUserDatas.forEach((item) => console.log(item));
+    setShowPaidUsersTable((preState) => !preState);
+    setPrintPaidUserDatas(paidUserDatas);
+    if (showPaidUsersTable) copyTableToClipboard();
   };
+
+  const copyTableToClipboard = () => {
+    // Lấy bảng từ DOM
+    const table = document.getElementById("paid-users-table");
+    if (!table) return;
+
+    // Tạo vùng chứa cho nội dung copy
+    const range = document.createRange();
+    range.selectNode(table);
+
+    // Copy vào clipboard dưới dạng HTML
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyContentToClipboard(selection);
+
+    // Thông báo thành công
+    alert("Bảng đã được sao chép vào clipboard! Bạn có thể dán vào MS Word.");
+  };
+
   const copyPaidUserEmailsToClipboard = async () => {
-    const paidUsersList = new List(users)
-    await paidUsersList.copyPaidUserEmailsToClipboard()
-  }
+    const paidUsersList = new List(users);
+    await paidUsersList.copyPaidUserEmailsToClipboard();
+  };
 
   return (
     <div className="fixed top-0 left-0 z-40 w-full bg-gray-900">
@@ -175,7 +200,7 @@ export default function BarUpdateUsers() {
                     className="btn btn-submit"
                     onClick={copyPaidUsersToClipboard}
                   >
-                    Ghi users
+                    {showPaidUsersTable?"Chép bảng":"Ghi users"}
                   </button>
                   <p>Copy danh sách paid user email vào clipboard:</p>
                   <button
@@ -189,6 +214,30 @@ export default function BarUpdateUsers() {
               </>
             )}
           </>
+        )}
+        <hr />
+        {/* Bảng in thông tin paid users ở đây */}
+        {showSub && showPaidUsersTable && (
+          <div className="max-h-[500px] overflow-auto">
+            <table className="table-auto w-full" id="paid-users-table">
+              <thead>
+                <tr className="bg-green-900 border-2">
+                  <th>Tên và Mã số</th>
+                  <th>Số điện thoại</th>
+                  <th>Check</th>
+                </tr>
+              </thead>
+              <tbody className="border-2">
+                {printPaidUserDatas.map((item) => (
+                  <tr key={Math.random()}>
+                    <td className="border-2 p-2">{item.codeNnames}</td>
+                    <td className="border-2 p-2">{item.phone}</td>
+                    <td className="border-2 p-2">.</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>
