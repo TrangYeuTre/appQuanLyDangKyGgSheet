@@ -104,16 +104,11 @@ export default class User {
     const correctFacebookLink =
       this.facebook.toLowerCase().includes("fb.com") ||
       this.facebook.toLowerCase().includes("facebook.com");
-    console.log("--- in facebook tôi coi");
-    console.log(this.facebook);
-    console.log(correctFacebookLink);
     if (correctFacebookLink) {
       return this.facebook;
     }
     let result = "";
-    console.log("--- chạy ơ đây chứ")
     for (const key in this) {
-      console.log(this[key])
       if (!this[key]) continue;
       const checkValue = this[key].toString();
       if (
@@ -124,9 +119,38 @@ export default class User {
         break;
       }
     }
-    console.log("--- in facebook tiếp tôi coi ^^^");
-    console.log(result);
-
     return result;
+  }
+  getZaloWebLink() {
+    console.log("---lấy sdt đúng nào:")
+    console.log(this.getUserPhone())
+    return `https://zalo.me/${this.getUserPhone()}`;
+  }
+  // Tìm số điện thoại, method này fix lỗi khi file excel bị xáo thứ tự dẫn đến key và value không
+  // match nhau
+  getUserPhone() {
+    const correntPhone = this.#checkValidPhone(this.phone);
+    if (correntPhone) {
+      return this.phone;
+    }
+    let result = "";
+    for (const key in this) {
+      if (!this[key]) continue;
+      const checkValue = this[key].toString();
+      if (
+        this.#checkValidPhone(checkValue)
+      ) {
+        result = this[key];
+        break;
+      }
+    }
+    return result;
+  }
+  #checkValidPhone(phone) {
+    const currentPhone = phone.toString().trim();
+    return (
+      (currentPhone.length === 10 || currentPhone.length === 11) &&
+      !isNaN(currentPhone.slice(-3))
+    );
   }
 }
