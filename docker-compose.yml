@@ -1,0 +1,12 @@
+services:
+  appquanlydangkygooglesheet:
+    build: ./
+    container_name: appQuanLyDangKyGoogleSheet_c
+    ports:
+      - "3006:3006"
+    volumes:
+      - ./:/usr/src/app/appQuanLyDangKyGgSheet
+      - /usr/src/app/appQuanLyDangKyGoogleSheet/node_modules
+      - appQuanLyDangKyGoogleSheetStore:/usr/src/app/appQuanLyDangKyGoogleSheet/data
+volumes:
+    appQuanLyDangKyGoogleSheetStore:

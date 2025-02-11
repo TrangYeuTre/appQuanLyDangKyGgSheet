@@ -2,5 +2,7 @@
   "/_app": "pages/_app.js",
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
-  "/current-courses": "pages/current-courses.js"
+  "/current-courses": "pages/current-courses.js",
+  "/api/get-data-googlesheet": "pages/api/get-data-googlesheet.js",
+  "/api/sync-users-from-ggsheet-to-json": "pages/api/sync-users-from-ggsheet-to-json.js"
 }

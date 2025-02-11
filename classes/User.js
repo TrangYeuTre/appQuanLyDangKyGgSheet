@@ -1,3 +1,4 @@
+import { SiTheirishtimes } from "react-icons/si";
 import { v4 as uuidv4 } from "uuid";
 
 export default class User {
@@ -103,9 +104,17 @@ export default class User {
     const correctFacebookLink =
       this.facebook.toLowerCase().includes("fb.com") ||
       this.facebook.toLowerCase().includes("facebook.com");
-    if (correctFacebookLink) return this.facebook;
+    console.log("--- in facebook tôi coi");
+    console.log(this.facebook);
+    console.log(correctFacebookLink);
+    if (correctFacebookLink) {
+      return this.facebook;
+    }
     let result = "";
+    console.log("--- chạy ơ đây chứ")
     for (const key in this) {
+      console.log(this[key])
+      if (!this[key]) continue;
       const checkValue = this[key].toString();
       if (
         checkValue.toLowerCase().includes("fb.com") ||
@@ -115,6 +124,9 @@ export default class User {
         break;
       }
     }
+    console.log("--- in facebook tiếp tôi coi ^^^");
+    console.log(result);
+
     return result;
   }
 }

@@ -22,6 +22,7 @@ export default function BarUpdateUsers() {
   });
   const [showPaidUsersTable, setShowPaidUsersTable] = useState(false);
   const [printPaidUserDatas, setPrintPaidUserDatas] = useState([]);
+  const [fetching, setFetching] = useState(false);
   const priceRef = useRef();
 
   const sheetIds = ProjectInputData.GOOGLE_SHEET_ID;
@@ -36,19 +37,33 @@ export default function BarUpdateUsers() {
     });
     if (!users) return;
     //2. Xử lý lưu users vào users.json, cập nhật thành viên mới đăng kí (nếu có)
-    const { users: updatedUsers, timeStamp } = await syncUsersFromGgToJson(
-      users,
-      sheetData.name
-    );
-    dispatch(UserActions.loadUsers({ users: updatedUsers, timeStamp }));
+    try {
+      setFetching(true);
+      const { users: updatedUsers, timeStamp } = await syncUsersFromGgToJson(
+        users,
+        sheetData.name
+      );
+      dispatch(UserActions.loadUsers({ users: updatedUsers, timeStamp }));
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setFetching(false);
+    }
   };
 
   const submitChangeHandler = async () => {
-    const { users: updatedUsers, timeStamp } = await submitEditedUsers(
-      users,
-      sheetData.name
-    );
-    dispatch(UserActions.loadUsers({ users: updatedUsers, timeStamp }));
+    try {
+      setFetching(true);
+      const { users: updatedUsers, timeStamp } = await submitEditedUsers(
+        users,
+        sheetData.name
+      );
+      dispatch(UserActions.loadUsers({ users: updatedUsers, timeStamp }));
+    } catch (err) {
+      console.log(err)
+    } finally {
+      setFetching(false);
+    }
   };
 
   const chooseSheet = (sheetData) => {
@@ -131,14 +146,14 @@ export default function BarUpdateUsers() {
                 type="button"
                 onClick={updateUsersHandler}
               >
-                Lấy ds đăng kí mới nhất
+                {fetching ? "Đang xử lý..." : "Lấy ds đăng kí mới nhất"}
               </button>
               <button
                 className="btn btn-submit !flex-1"
                 type="button"
                 onClick={submitChangeHandler}
               >
-                Cập nhật thay đổi
+                {fetching ? "Đang xử lý..." : "Cập nhật thay đổi"}
               </button>
             </div>
             <p
@@ -200,7 +215,7 @@ export default function BarUpdateUsers() {
                     className="btn btn-submit"
                     onClick={copyPaidUsersToClipboard}
                   >
-                    {showPaidUsersTable?"Chép bảng":"Ghi users"}
+                    {showPaidUsersTable ? "Chép bảng" : "Ghi users"}
                   </button>
                   <p>Copy danh sách paid user email vào clipboard:</p>
                   <button

@@ -2,7 +2,7 @@ FROM node:alpine
 
 WORKDIR /usr/src/app/appQuanLyDangKyGgSheet
 
-COPY package*.json ./usr/src/app/appQuanLyDangKyGgSheet
+COPY package.json .
 
 RUN npm install 
 
