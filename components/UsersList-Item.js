@@ -7,13 +7,11 @@ import { useSelector } from "react-redux";
 
 export default function UsersListItem({ user, triggerStatusOneUser }) {
   const [showDetail, setShowDetail] = useState(false);
+  const [message, setMessage] = useState("");
 
   const sheetData = useSelector((state) => state.users.sheetData);
 
   if (!user) return null;
-
-  console.log("------> thông tin user của tôi ở đây:");
-  console.log(user);
 
   const userInstance = new User(
     user.ordinalNumber,
@@ -36,9 +34,15 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
   };
 
   const sendMessageHandler = () => {
-    copyContentToClipboard(
-      userInstance.createInvitationMessage(sheetData.zaloGroup)
-    );
+    setMessage(userInstance.createInvitationMessage(sheetData.zaloGroup));
+    document
+      .getElementById(`box-message-${user.id}`)
+      .scrollIntoView({ behavior: "smooth" });
+    window.scrollBy(0, -3);
+  };
+
+  const goToUserFacebook = () => {
+    setMessage("");
     const userFacebook = userInstance.getUserFacebook();
     if (userFacebook) {
       window.open(userFacebook, "_blank");
@@ -46,10 +50,11 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
   };
 
   const sendRemindMessageHandler = () => {
-    copyContentToClipboard(userInstance.createRemindMessage());
-    if (user.facebook) {
-      window.open(user.facebook, "_blank");
-    }
+    setMessage(userInstance.createRemindMessage());
+    document
+      .getElementById(`box-message-${user.id}`)
+      .scrollIntoView({ behavior: "smooth" });
+    window.scrollBy(0, -3);
   };
 
   const checkZaloAccount = () => {
@@ -58,6 +63,18 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
       window.open(zaloWebUrl, "_blank");
     }
   };
+
+  function selectParagraphText() {
+    const para = document.getElementById(`message-${user.id}`);
+    if (para) {
+      const range = document.createRange();
+      range.selectNodeContents(para);
+
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  }
 
   return (
     <div className="flex-vertical !gap-2 p-3 rounded-xl bg-gray-700">
@@ -127,7 +144,10 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
           </button>
         </div>
       </div>
-      <hr className="!border-2 !border-gray-600" />
+      <hr
+        className="!border-2 !border-gray-600"
+        id={`box-message-${user.id}`}
+      />
       {/* Hide */}
       <div>
         <p
@@ -178,6 +198,27 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
           </ul>
         )}
       </div>
+      {message && (
+        <div className="bg-purple-900 text-gray-50 p-4 rounded-xl">
+          <p id={`message-${user.id}`}>{message}</p>
+          <div className="flex flex-row gap-8 mt-4">
+            <button
+              type="button"
+              className="btn btn-sub"
+              onClick={selectParagraphText}
+            >
+              Phủ text
+            </button>
+            <button
+              type="button"
+              className="btn btn-sub"
+              onClick={goToUserFacebook}
+            >
+              Đến facebook khách 🥶
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -8,7 +8,7 @@ RUN npm install
 
 COPY . .
 
-ENV PORT=3006
+ENV PORT=3001
 
 EXPOSE $PORT
 

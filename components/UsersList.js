@@ -41,7 +41,6 @@ export default function UsersList({ users }) {
     setFilteredUsersRender(searchedMyUsers.filteredUsers);
   };
 
-
   if (!users || users.length === 0) return <p>Danh sách người đăng kí trống</p>;
 
   return (
@@ -61,13 +60,14 @@ export default function UsersList({ users }) {
           ))}
         {filterdUsersRender.length > 0 &&
           filterdUsersRender.map((user) => (
-            <li key={user.id}>
+            <li key={user.id} id={user.id}>
               <UsersListItem
                 user={user}
                 triggerStatusOneUser={triggerStatusOneUser}
               />
             </li>
           ))}
+        <li id="bottom-of-list-users"></li>
       </ul>
     </div>
   );

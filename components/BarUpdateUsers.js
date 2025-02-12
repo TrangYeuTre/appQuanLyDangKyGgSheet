@@ -119,7 +119,7 @@ export default function BarUpdateUsers() {
 
   return (
     <div className="fixed top-0 left-0 z-40 w-full bg-gray-900">
-      <div className="max-w-6xl mx-auto p-8">
+      <div className="mx-auto p-8">
         <div className="flex-horizental">
           <p>Chọn dự án 🌟: </p>
           {sheetIds.length > 0 &&
