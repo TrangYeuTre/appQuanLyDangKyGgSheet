@@ -1,11 +1,6 @@
 {
   "GOOGLE_SHEET_ID": [
     {
-      "name": "Nhận diện can thiệp học tập (ofline hà nội)",
-      "id": "19oo4x4x62zk0ErE0ETH5o4n4y3QZKU5DOKRhOFA9fRs",
-      "zaloGroup": "https://zalo.me/g/mcrmql572"
-    },
-    {
       "name": "😍 Nhận diện khó khăn học tập (Đà Nẵng)",
       "id": "1L2zV2OBV9InA3SS0dr1KWJJexMU3i8ve3dIoQr_tY4c",
       "zaloGroup": "https://zalo.me/g/kzptpt394"
@@ -19,6 +14,12 @@
       "name": "CHuyên đề 1 buổi",
       "id": "11OR2IEFMo_c-1-4-fDdWNjyhq7P_-GUu6S8x5hIszCM",
       "zaloGroup": "https://zalo.me/g/epifcl808"
+    },
+    {
+      "name": "🥶 Nhận diện can thiệp học tập (ofline hà nội 3)",
+      "id": "1o6PDLIR1s6ys_qQD9TyAcel1HgOE34K7m8DLqoSuVVw",
+      "zaloGroup": "https://zalo.me/g/oidpft495",
+      "zaloGroupQr": "/images/QRcodes/qr-code-zalo-kho-khan-doc-viet-hn3.webp"
     }
   ],
   "SHEET_RANGE": "Câu trả lời biểu mẫu 1!A1:M500"

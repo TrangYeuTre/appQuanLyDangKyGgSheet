@@ -4,11 +4,12 @@ import { useState } from "react";
 import React from "react";
 import User from "@/classes/User";
 import { useSelector } from "react-redux";
+import Image from "next/image";
 
 export default function UsersListItem({ user, triggerStatusOneUser }) {
   const [showDetail, setShowDetail] = useState(false);
   const [message, setMessage] = useState("");
-
+  const [zaloGroupQr, setZaloGroupQr] = useState("");
   const sheetData = useSelector((state) => state.users.sheetData);
 
   if (!user) return null;
@@ -35,6 +36,7 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
 
   const sendMessageHandler = () => {
     setMessage(userInstance.createInvitationMessage(sheetData.zaloGroup));
+    setZaloGroupQr(sheetData.zaloGroupQr);
     document
       .getElementById(`box-message-${user.id}`)
       .scrollIntoView({ behavior: "smooth" });
@@ -201,6 +203,16 @@ export default function UsersListItem({ user, triggerStatusOneUser }) {
       {message && (
         <div className="bg-purple-900 text-gray-50 p-4 rounded-xl">
           <p id={`message-${user.id}`}>{message}</p>
+          {zaloGroupQr && (
+            <Image
+              src={zaloGroupQr}
+              alt="Hình QR code nhóm zalo"
+              width={300}
+              height={400}
+              unoptimized
+            />
+          )}
+
           <div className="flex flex-row gap-8 mt-4">
             <button
               type="button"

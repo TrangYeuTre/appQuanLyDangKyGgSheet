@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initState = {
   users: [],
   timeStamp: "",
-  sheetData: { name: "", id: "", zaloGroup: "" },
+  sheetData: { name: "", id: "", zaloGroup: "", zaloGroupQr: "" },
 };
 
 const UserSlice = createSlice({
@@ -34,11 +34,16 @@ const UserSlice = createSlice({
       state.users = cloneUsers;
     },
     loadSheetId(state, action) {
-      const { name, id, zaloGroup } = action.payload;
-      state.sheetData = { name, id, zaloGroup };
+      const {
+        name = "",
+        id = "",
+        zaloGroup = "",
+        zaloGroupQr = "",
+      } = action.payload;
+      state.sheetData = { name, id, zaloGroup, zaloGroupQr };
     },
     clearSheetId(state) {
-      state.sheetData = { name: "", id: "", zaloGroup: "" };
+      state.sheetData = { name: "", id: "", zaloGroup: "", zaloGroupQr: "" };
     },
   },
 });
