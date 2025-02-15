@@ -60,7 +60,7 @@ export default function BarUpdateUsers() {
       );
       dispatch(UserActions.loadUsers({ users: updatedUsers, timeStamp }));
     } catch (err) {
-      console.log(err)
+      console.log(err);
     } finally {
       setFetching(false);
     }
@@ -88,7 +88,8 @@ export default function BarUpdateUsers() {
   const copyPaidUsersToClipboard = async () => {
     const paidUserDatas = new List(users).getPaidUsers();
     paidUserDatas.forEach((item) => console.log(item));
-    setShowPaidUsersTable((preState) => !preState);
+    // setShowPaidUsersTable((preState) => !preState);
+    setShowPaidUsersTable(true);
     setPrintPaidUserDatas(paidUserDatas);
     if (showPaidUsersTable) copyTableToClipboard();
   };
@@ -102,14 +103,9 @@ export default function BarUpdateUsers() {
     const range = document.createRange();
     range.selectNode(table);
 
-    // Copy vào clipboard dưới dạng HTML
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    copyContentToClipboard(selection);
-
-    // Thông báo thành công
-    alert("Bảng đã được sao chép vào clipboard! Bạn có thể dán vào MS Word.");
   };
 
   const copyPaidUserEmailsToClipboard = async () => {
@@ -234,6 +230,14 @@ export default function BarUpdateUsers() {
         {/* Bảng in thông tin paid users ở đây */}
         {showSub && showPaidUsersTable && (
           <div className="max-h-[500px] overflow-auto">
+            <div
+              className="btn btn-sub !w-fit my-1"
+              onClick={() => {
+                if (showPaidUsersTable) setShowPaidUsersTable(false);
+              }}
+            >
+              Đóng bảng
+            </div>
             <table className="table-auto w-full" id="paid-users-table">
               <thead>
                 <tr className="bg-green-900 border-2">
