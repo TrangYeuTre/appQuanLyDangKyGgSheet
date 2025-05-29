@@ -15,6 +15,7 @@ export default function BarUpdateUsers() {
   const users = useSelector((state) => state.users.users);
   const sheetData = useSelector((state) => state.users.sheetData);
 
+  const [showMainBar, setShowMainBar] = useState(true);
   const [showSub, setShowSub] = useState(false);
   const [calcPaidUsers, setCalcPaidUsers] = useState({
     amountUsers: 0,
@@ -115,150 +116,160 @@ export default function BarUpdateUsers() {
 
   return (
     <div className="fixed top-0 left-0 z-40 w-full bg-gray-900">
-      <div className="mx-auto p-8">
-        <div className="flex-horizental">
-          <p>Chọn dự án 🌟: </p>
-          {sheetIds.length > 0 &&
-            sheetIds.map((item) => (
-              <button
-                id={item.id}
-                key={item.id}
-                className={`btn btn-main !flex-1 ${
-                  sheetData.id === item.id && "btn-main-active"
-                }`}
-                onClick={chooseSheet.bind(this, item)}
-              >
-                {item.name}
-              </button>
-            ))}
-        </div>
-        <hr />
-        {sheetData.id && (
-          <>
-            <div className="flex-horizental">
-              <p>Thao tác: </p>
-              <button
-                className="btn btn-refresh !flex-1"
-                type="button"
-                onClick={updateUsersHandler}
-              >
-                {fetching ? "Đang xử lý..." : "Lấy ds đăng kí mới nhất"}
-              </button>
-              <button
-                className="btn btn-submit !flex-1"
-                type="button"
-                onClick={submitChangeHandler}
-              >
-                {fetching ? "Đang xử lý..." : "Cập nhật thay đổi"}
-              </button>
-            </div>
-            <p
-              className="text-center hover:opacity-90 cursor-pointer text-yellow-500 mt-4"
-              onClick={() => {
-                setShowSub((state) => !state);
-              }}
-            >
-              {showSub ? "Ẩn" : "Hiện phụ"}
-            </p>
-            <hr />
-
-            {showSub && (
-              <>
-                <div className="flex-horizental items-center mt-6">
-                  <p>Cập nhật người đăng kí</p>
-                  <p className="text-xs italic text-pink-100">
-                    RecentUpdate: {timeStamp}
-                  </p>
-                  <p className="text-sm italic text-red-400">
-                    Chú ý: sau khi thao tác với users bên dưới, muốn lưu lại
-                    phải bấm nút Cập Nhật Thay Đổi !!!
-                  </p>
-                </div>
-                <div className="flex-horizental items-center mt-6">
-                  <p>
-                    Đã đóng tiền:{" "}
-                    <span className="text-red-500 font-bold">
-                      {calcPaidUsers.amountUsers}
-                    </span>
-                  </p>
-                  <input
-                    ref={priceRef}
-                    type="number"
-                    min={10000}
-                    placeholder="Đơn giá..."
-                    defaultValue={10000}
-                    className="text-black"
-                    step={10000}
-                  />
-                  <button
-                    type="button"
-                    className="btn btn-sub"
-                    onClick={caclMoneyHandler}
-                  >
-                    Tính
-                  </button>
-                  <p>
-                    Thành tiền:{" "}
-                    <span className="text-red-500 font-bold">
-                      {splitViewMoney(calcPaidUsers.total)}
-                    </span>
-                  </p>
-                </div>
-                <div className="flex-horizental items-center mt-6">
-                  <p>Copy danh sách paid users vào clipboard:</p>
-                  <button
-                    type="button"
-                    className="btn btn-submit"
-                    onClick={copyPaidUsersToClipboard}
-                  >
-                    {showPaidUsersTable ? "Chép bảng" : "Ghi users"}
-                  </button>
-                  <p>Copy danh sách paid user email vào clipboard:</p>
-                  <button
-                    type="button"
-                    className="btn btn-submit"
-                    onClick={copyPaidUserEmailsToClipboard}
-                  >
-                    Ghi paid user emails
-                  </button>
-                </div>
-              </>
-            )}
-          </>
-        )}
-        <hr />
-        {/* Bảng in thông tin paid users ở đây */}
-        {showSub && showPaidUsersTable && (
-          <div className="max-h-[500px] overflow-auto">
-            <div
-              className="btn btn-sub !w-fit my-1"
-              onClick={() => {
-                if (showPaidUsersTable) setShowPaidUsersTable(false);
-              }}
-            >
-              Đóng bảng
-            </div>
-            <table className="table-auto w-full" id="paid-users-table">
-              <thead>
-                <tr className="bg-green-900 border-2">
-                  <th>Tên và Mã số</th>
-                  <th>Số điện thoại</th>
-                  <th>Check</th>
-                </tr>
-              </thead>
-              <tbody className="border-2">
-                {printPaidUserDatas.map((item) => (
-                  <tr key={Math.random()}>
-                    <td className="border-2 p-2">{item.codeNnames}</td>
-                    <td className="border-2 p-2">{item.phone}</td>
-                    <td className="border-2 p-2">.</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <div
+        className="fixed top-0 left-0 z-50 w-fit p-2 rounded-md bg-blue-500 cursor-pointer"
+        onClick={() => {
+          setShowMainBar((preState) => !preState);
+        }}
+      >
+        👀
       </div>
+      {showMainBar && (
+        <div className="mx-auto p-8">
+          <div className="flex-horizental">
+            <p> Chọn dự án 🌟: </p>
+            {sheetIds.length > 0 &&
+              sheetIds.map((item) => (
+                <button
+                  id={item.id}
+                  key={item.id}
+                  className={`btn btn-main !flex-1 ${
+                    sheetData.id === item.id && "btn-main-active"
+                  }`}
+                  onClick={chooseSheet.bind(this, item)}
+                >
+                  {item.name}
+                </button>
+              ))}
+          </div>
+          <hr />
+          {sheetData.id && (
+            <>
+              <div className="flex-horizental">
+                <p>Thao tác: </p>
+                <button
+                  className="btn btn-refresh !flex-1"
+                  type="button"
+                  onClick={updateUsersHandler}
+                >
+                  {fetching ? "Đang xử lý..." : "Lấy ds đăng kí mới nhất"}
+                </button>
+                <button
+                  className="btn btn-submit !flex-1"
+                  type="button"
+                  onClick={submitChangeHandler}
+                >
+                  {fetching ? "Đang xử lý..." : "Cập nhật thay đổi"}
+                </button>
+              </div>
+              <p
+                className="text-center hover:opacity-90 cursor-pointer text-yellow-500 mt-4"
+                onClick={() => {
+                  setShowSub((state) => !state);
+                }}
+              >
+                {showSub ? "Ẩn" : "Hiện phụ"}
+              </p>
+              <hr />
+
+              {showSub && (
+                <>
+                  <div className="flex-horizental items-center mt-6">
+                    <p>Cập nhật người đăng kí</p>
+                    <p className="text-xs italic text-pink-100">
+                      RecentUpdate: {timeStamp}
+                    </p>
+                    <p className="text-sm italic text-red-400">
+                      Chú ý: sau khi thao tác với users bên dưới, muốn lưu lại
+                      phải bấm nút Cập Nhật Thay Đổi !!!
+                    </p>
+                  </div>
+                  <div className="flex-horizental items-center mt-6">
+                    <p>
+                      Đã đóng tiền:{" "}
+                      <span className="text-red-500 font-bold">
+                        {calcPaidUsers.amountUsers}
+                      </span>
+                    </p>
+                    <input
+                      ref={priceRef}
+                      type="number"
+                      min={10000}
+                      placeholder="Đơn giá..."
+                      defaultValue={10000}
+                      className="text-black"
+                      step={10000}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-sub"
+                      onClick={caclMoneyHandler}
+                    >
+                      Tính
+                    </button>
+                    <p>
+                      Thành tiền:{" "}
+                      <span className="text-red-500 font-bold">
+                        {splitViewMoney(calcPaidUsers.total)}
+                      </span>
+                    </p>
+                  </div>
+                  <div className="flex-horizental items-center mt-6">
+                    <p>Copy danh sách paid users vào clipboard:</p>
+                    <button
+                      type="button"
+                      className="btn btn-submit"
+                      onClick={copyPaidUsersToClipboard}
+                    >
+                      {showPaidUsersTable ? "Chép bảng" : "Ghi users"}
+                    </button>
+                    <p>Copy danh sách paid user email vào clipboard:</p>
+                    <button
+                      type="button"
+                      className="btn btn-submit"
+                      onClick={copyPaidUserEmailsToClipboard}
+                    >
+                      Ghi paid user emails
+                    </button>
+                  </div>
+                </>
+              )}
+            </>
+          )}
+          <hr />
+          {/* Bảng in thông tin paid users ở đây */}
+          {showSub && showPaidUsersTable && (
+            <div className="max-h-[500px] overflow-auto">
+              <div
+                className="btn btn-sub !w-fit my-1"
+                onClick={() => {
+                  if (showPaidUsersTable) setShowPaidUsersTable(false);
+                }}
+              >
+                Đóng bảng
+              </div>
+              <table className="table-auto w-full" id="paid-users-table">
+                <thead>
+                  <tr className="bg-green-900 border-2">
+                    <th>Tên và Mã số</th>
+                    <th>Số điện thoại</th>
+                    <th>Check</th>
+                  </tr>
+                </thead>
+                <tbody className="border-2">
+                  {printPaidUserDatas.map((item) => (
+                    <tr key={Math.random()}>
+                      <td className="border-2 p-2">{item.codeNnames}</td>
+                      <td className="border-2 p-2">{item.phone}</td>
+                      <td className="border-2 p-2">.</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -22,3 +22,6 @@
     - ds email khách hàng vip bạc: trên 2 khóa học
     - ds email khách hàng vip vàng: trên 4 khóa học.
   - Nút tạo mã -> fetch lên api xử lý -> đọc bảng chiến dịch, lấy id để tạo mã tương ứng + kèm với một ô input để 
+
+## Version 1.0.1
+- Thêm api thay đổi tên học viên, hoặc chỉnh sửa thông tin học viên

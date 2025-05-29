@@ -1,20 +1,22 @@
 {
   "GOOGLE_SHEET_ID": [
     {
-      "name": "😍 Nhận diện khó khăn học tập (Đà Nẵng)",
-      "id": "1L2zV2OBV9InA3SS0dr1KWJJexMU3i8ve3dIoQr_tY4c",
-      "zaloGroup": "https://zalo.me/g/kzptpt394"
+      "name": "🐶 HCM-Toán 1 (14,15/6/2025)",
+      "id": "1xSKgV4yPQekVnVkuoAUF4gNp-AVENwMYTOhfmhJzwgs",
+      "zaloGroup": "https://zalo.me/g/yrgyqe972",
+      "zaloGroupQr": "/images/QRcodes/qrcode-toan-hcm1.webp"
     },
     {
-      "name": "🤣 Nhận diện khó khăn học tập (Hà Nội L2)",
-      "id": "1of7cVYQalRXL0AzVjZrXZVSvHZeECA9x8Tbzmp-z4oM",
-      "zaloGroup": "https://zalo.me/g/ypdhau149"
+      "name": "🐽 HCM - Can thiệp đọc viết (21,22/6)",
+      "id": "1iyXPUJx06QH_Yu89h61GnN049ct3RLlI3abH9Mj4eK8",
+      "zaloGroup": "https://zalo.me/g/rfwlao116",
+      "zaloGroupQr": "/images/QRcodes/canthiepdocviet-hcm1.webp"
     },
     {
-      "name": "🥶 Nhận diện can thiệp học tập (ofline hà nội 3)",
-      "id": "1o6PDLIR1s6ys_qQD9TyAcel1HgOE34K7m8DLqoSuVVw",
-      "zaloGroup": "https://zalo.me/g/oidpft495",
-      "zaloGroupQr": "/images/QRcodes/qr-code-zalo-kho-khan-doc-viet-hn3.webp"
+      "name": "🐽 HN - Can thiệp đọc viết (28,29/6)",
+      "id": "1l6QVQs_95Oem1w-JzDPZ8EAVNZB1IBeJB3W2Rge4QDE",
+      "zaloGroup": "https://zalo.me/g/azowew843",
+      "zaloGroupQr": "/images/QRcodes/canthiepdocviet-hn1.webp"
     }
   ],
   "SHEET_RANGE": "Câu trả lời biểu mẫu 1!A1:M500"
